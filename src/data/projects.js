@@ -1,3 +1,8 @@
+import brewHavenImage from "../assets/projects/brew-haven.jpg";
+import eduSphereImage from "../assets/projects/edusphere.jpg";
+import fitTrackImage from "../assets/projects/fit-track.jpg";
+import socialMediaImage from "../assets/projects/social-media-clone.jpg";
+import taskflowImage from "../assets/projects/taskflow.jpg";
 export const PROJECTS = [
   {
     id: "brew-haven",
@@ -5,7 +10,7 @@ export const PROJECTS = [
     description:
       "Full-featured coffee cafe website with a premium visual experience, responsive layout, interactive sections, and modern animations.",
     tech: ["React", "Node.js", "MongoDB", "Stripe"],
-    image: "/src/assets/projects/brew-haven.jpg",
+    image: brewHavenImage,
     liveUrl: "https://brew-haven-jade-eight.vercel.app/",
     githubUrl: "https://github.com/Riyasat-dev/Brew-Haven",
   },
@@ -16,7 +21,7 @@ export const PROJECTS = [
     description:
       "Modern educational platform with responsive UI, smooth animations, course-focused experiences, and interactive pages.",
     tech: ["React", "Tailwind CSS", "Framer Motion", "React Router"],
-    image: "/src/assets/projects/edusphere.jpg",
+    image: eduSphereImage,
     liveUrl: "https://edu-sphere-taupe.vercel.app/",
     githubUrl: "https://github.com/Riyasat-dev/EduSphere",
   },
@@ -27,7 +32,7 @@ export const PROJECTS = [
     description:
       "Modern fitness tracking platform for monitoring workouts, setting goals, tracking nutrition, and visualizing progress.",
     tech: ["React", "Vite", "CSS", "Recharts"],
-    image: "/src/assets/projects/fit-track.jpg",
+    image: fitTrackImage,
     liveUrl: "https://fit-track-drab-alpha.vercel.app/",
     githubUrl: "https://github.com/Riyasat-dev/FitTrack",
   },
@@ -38,7 +43,7 @@ export const PROJECTS = [
     description:
       "Feature-rich social platform with posts, likes, comments, user profiles, messaging, notifications, and interactive feeds.",
     tech: ["React", "Tailwind CSS", "Framer Motion", "Lucide React"],
-    image: "/src/assets/projects/social-media-clone.jpg",
+    image: socialMediaImage,
     liveUrl: "https://social-media-clone-mu-ten.vercel.app/",
     githubUrl: "https://github.com/Riyasat-dev/Social-media-clone",
   },
@@ -49,7 +54,7 @@ export const PROJECTS = [
     description:
       "A modern task management platform for organizing projects, managing tasks, and improving team productivity.",
     tech: ["React", "Tailwind CSS", "Supabase", "Framer Motion"],
-    image: "/src/assets/projects/taskflow.jpg",
+    image: taskflowImage,
     liveUrl: "https://taskflow-mu-sandy.vercel.app/",
     githubUrl: "https://github.com/Riyasat-dev/taskflow",
   },
