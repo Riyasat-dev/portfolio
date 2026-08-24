@@ -1,0 +1,284 @@
+/* ========================================
+   ABOUT
+======================================== */
+
+.about {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--bg-secondary) 40%,
+    transparent
+  );
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 64px;
+  align-items: center;
+  text-align: left;
+}
+
+.about-text {
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  max-width: 540px;
+  line-height: 1.8;
+}
+
+.about-focus-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 26px 0 32px;
+}
+
+.about-focus-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.about-focus-list svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.about-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-visual-card {
+  position: relative;
+
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 28px;
+
+  overflow: hidden;
+}
+
+.about-orbit {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.orbit-ring {
+  position: absolute;
+  inset: 0;
+
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+
+.orbit-ring.r1 {
+  animation: spin-slow 18s linear infinite;
+  border-color: rgba(124, 58, 237, 0.4);
+}
+
+.orbit-ring.r2 {
+  inset: 24px;
+
+  animation: spin-slow 14s linear infinite reverse;
+  border-color: rgba(34, 211, 238, 0.35);
+}
+
+.orbit-core {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+
+  width: 70px;
+  height: 70px;
+
+  border-radius: 50%;
+
+  background: var(--gradient-brand);
+  box-shadow: var(--shadow-glow);
+}
+
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+
+  max-width: 280px;
+}
+
+.about-tags span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+
+  padding: 6px 12px;
+  border-radius: 999px;
+
+  background: var(--card);
+  border: 1px solid var(--border);
+
+  color: var(--text-secondary);
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.about-tags span:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+
+    gap: 42px;
+
+    text-align: center;
+  }
+
+  .about-text {
+    margin-inline: auto;
+  }
+
+  .about-focus-list {
+    justify-content: center;
+  }
+
+  .about-visual {
+    order: -1;
+  }
+
+  .about-visual-card {
+    max-width: 340px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .about-grid {
+    gap: 32px;
+  }
+
+  .about-text {
+    font-size: 14.5px;
+    line-height: 1.75;
+
+    margin-bottom: 16px;
+  }
+
+  .about-focus-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    margin: 24px 0 28px;
+  }
+
+  .about-focus-list li {
+    justify-content: center;
+
+    padding: 12px 8px;
+
+    font-size: 12px;
+
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .about-visual-card {
+    width: min(100%, 300px);
+    max-width: 300px;
+
+    gap: 22px;
+
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .about-orbit {
+    width: 160px;
+    height: 160px;
+  }
+
+  .orbit-ring.r2 {
+    inset: 20px;
+  }
+
+  .orbit-core {
+    width: 58px;
+    height: 58px;
+  }
+
+  .about-tags {
+    max-width: 240px;
+    gap: 7px;
+  }
+
+  .about-tags span {
+    font-size: 10px;
+    padding: 5px 9px;
+  }
+}
+
+/* ========================================
+   SMALL PHONES
+======================================== */
+
+@media (max-width: 400px) {
+  .about-grid {
+    gap: 28px;
+  }
+
+  .about-focus-list {
+    gap: 8px;
+  }
+
+  .about-focus-list li {
+    font-size: 11px;
+    padding: 10px 6px;
+  }
+
+  .about-visual-card {
+    max-width: 270px;
+  }
+
+  .about-orbit {
+    width: 145px;
+    height: 145px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring {
+    animation: none;
+  }
+}

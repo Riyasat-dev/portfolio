@@ -1,0 +1,512 @@
+/* ========================================
+   CONTACT SECTION
+======================================== */
+
+.contact {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  left: -260px;
+  top: 20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.12),
+    transparent 70%
+  );
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.contact-grid {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 60px;
+
+  align-items: center;
+  text-align: left;
+}
+
+/* ========================================
+   CONTACT INFO
+======================================== */
+
+.contact-content {
+  max-width: 560px;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 28px 0 24px;
+}
+
+.contact-info li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.contact-info svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.contact-info a {
+  transition: color 0.2s ease;
+}
+
+.contact-info a:hover {
+  color: var(--text-primary);
+}
+
+.contact-socials {
+  display: flex;
+  gap: 12px;
+}
+
+.contact-socials a {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 12px;
+
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.contact-socials a:hover,
+.contact-socials a:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-3px);
+  outline: none;
+}
+
+/* ========================================
+   FREELANCE CARD
+======================================== */
+
+.contact-freelance-card {
+  position: relative;
+  overflow: hidden;
+
+  padding: 34px;
+
+  border-radius: var(--radius-lg);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(124, 58, 237, 0.08),
+      rgba(34, 211, 238, 0.035)
+    ),
+    var(--card);
+
+  border: 1px solid var(--border);
+
+  box-shadow: var(--shadow-card);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.contact-freelance-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+
+/* Decorative glow */
+
+.freelance-glow {
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  top: -120px;
+  right: -80px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.25),
+    transparent 70%
+  );
+
+  filter: blur(25px);
+
+  pointer-events: none;
+}
+
+/* ========================================
+   CARD HEADER
+======================================== */
+
+.freelance-header {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin-bottom: 26px;
+}
+
+.freelance-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 14px;
+
+  color: var(--accent);
+
+  background: var(--accent-soft);
+  border: 1px solid rgba(34, 211, 238, 0.2);
+
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.08);
+}
+
+.availability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 7px 12px;
+
+  border-radius: 999px;
+
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+
+  color: #86efac;
+
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.availability-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+
+  animation: availability-pulse 2s ease-in-out infinite;
+}
+
+@keyframes availability-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.55;
+    transform: scale(0.8);
+  }
+}
+
+/* ========================================
+   CARD CONTENT
+======================================== */
+
+.contact-freelance-card h3 {
+  position: relative;
+  z-index: 1;
+
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.15;
+
+  margin-bottom: 14px;
+}
+
+.freelance-description {
+  position: relative;
+  z-index: 1;
+
+  max-width: 540px;
+
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+
+  margin-bottom: 30px;
+}
+
+/* ========================================
+   QUICK LINKS
+======================================== */
+
+.quick-links {
+  position: relative;
+  z-index: 1;
+
+  padding-top: 24px;
+
+  border-top: 1px solid var(--border);
+}
+
+.quick-links h4 {
+  font-family: var(--font-display);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  color: var(--text-primary);
+
+  margin-bottom: 14px;
+}
+
+.quick-links-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.quick-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  min-height: 48px;
+
+  padding: 10px 13px;
+
+  border-radius: 11px;
+
+  color: var(--text-secondary);
+
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.quick-link-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  font-size: 13px;
+}
+
+.quick-link-icon {
+  display: grid;
+  place-items: center;
+
+  width: 28px;
+  height: 28px;
+
+  border-radius: 8px;
+
+  background: rgba(124, 58, 237, 0.1);
+
+  font-size: 13px;
+}
+
+.quick-link > svg {
+  color: var(--text-tertiary);
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.quick-link:hover {
+  color: var(--text-primary);
+
+  background: rgba(124, 58, 237, 0.07);
+
+  border-color: rgba(124, 58, 237, 0.35);
+
+  transform: translateY(-2px);
+}
+
+.quick-link:hover > svg {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+/* ========================================
+   RESUME BUTTON
+======================================== */
+
+.resume-button {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+
+  justify-content: center;
+
+  margin-top: 24px;
+
+  padding-block: 13px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 42px;
+
+    text-align: center;
+  }
+
+  .contact-content {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .contact-info {
+    align-items: center;
+  }
+
+  .contact-info li {
+    justify-content: center;
+  }
+
+  .contact-socials {
+    justify-content: center;
+  }
+
+  .contact-freelance-card {
+    max-width: 680px;
+    width: 100%;
+    margin-inline: auto;
+
+    text-align: left;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 560px) {
+  .contact-grid {
+    gap: 32px;
+  }
+
+  .contact-freelance-card {
+    padding: 24px 20px;
+  }
+
+  .freelance-header {
+    align-items: flex-start;
+  }
+
+  .availability-badge {
+    font-size: 10px;
+    padding: 6px 9px;
+  }
+
+  .freelance-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .contact-freelance-card h3 {
+    font-size: 27px;
+  }
+
+  .freelance-description {
+    font-size: 14px;
+  }
+
+  .quick-links-list {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-link {
+    min-height: 46px;
+  }
+}
+
+/* ========================================
+   SMALL PHONES
+======================================== */
+
+@media (max-width: 380px) {
+  .contact-freelance-card {
+    padding: 20px 16px;
+  }
+
+  .freelance-header {
+    flex-direction: column;
+  }
+
+  .availability-badge {
+    align-self: flex-start;
+  }
+
+  .contact-info li {
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .availability-dot {
+    animation: none;
+  }
+
+  .contact-freelance-card,
+  .contact-socials a,
+  .quick-link {
+    transition: none;
+  }
+}
