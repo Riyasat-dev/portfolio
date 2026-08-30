@@ -12,6 +12,10 @@
   overflow: hidden;
 }
 
+/* ========================================
+   BACKGROUND GLOW
+======================================== */
+
 .hero-glow {
   position: absolute;
   border-radius: 50%;
@@ -41,6 +45,10 @@
   );
 }
 
+/* ========================================
+   THREE.JS BACKGROUND
+======================================== */
+
 .three-scene-canvas {
   position: absolute !important;
   inset: 0;
@@ -56,21 +64,36 @@
   pointer-events: none;
 }
 
+/* ========================================
+   HERO INNER
+======================================== */
+
 .hero-inner {
   position: relative;
   z-index: 2;
 
+  width: 100%;
+
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
+
   gap: 48px;
 
   padding-block: 48px;
 }
 
+/* ========================================
+   HERO COPY
+======================================== */
+
 .hero-copy {
   text-align: left;
 }
+
+/* ========================================
+   BADGE
+======================================== */
 
 .badge-pill {
   display: inline-flex;
@@ -78,6 +101,7 @@
   gap: 8px;
 
   padding: 8px 16px;
+
   border-radius: 999px;
 
   font-family: var(--font-mono);
@@ -96,10 +120,13 @@
 .badge-dot {
   width: 7px;
   height: 7px;
+
   flex-shrink: 0;
 
   border-radius: 50%;
+
   background: var(--accent);
+
   box-shadow: 0 0 8px var(--accent);
 
   animation: pulse-dot 2.2s ease-in-out infinite;
@@ -118,97 +145,169 @@
   }
 }
 
+/* ========================================
+   TITLE
+======================================== */
+
 .hero-title {
   font-size: clamp(38px, 5vw, 64px);
   line-height: 1.05;
+
   margin-bottom: 14px;
 }
 
 .hero-title .gradient {
   background: var(--gradient-text);
+
   -webkit-background-clip: text;
   background-clip: text;
+
   color: transparent;
 }
 
+/* ========================================
+   ROLE
+======================================== */
+
 .hero-role {
   font-family: var(--font-display);
+
   font-size: clamp(18px, 2vw, 22px);
+
   color: var(--text-primary);
+
   font-weight: 500;
+
   margin-bottom: 18px;
 }
 
+/* ========================================
+   DESCRIPTION
+======================================== */
+
 .hero-description {
   max-width: 480px;
+
   font-size: 17px;
+
   color: var(--text-secondary);
+
   margin-bottom: 34px;
 }
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+
   gap: 16px;
+
   margin-bottom: 36px;
 }
+
+/* ========================================
+   TECHNOLOGIES
+======================================== */
 
 .hero-tech {
   display: flex;
   flex-wrap: wrap;
+
   gap: 10px;
+
   margin-bottom: 36px;
 }
 
 .hero-tech li {
   font-family: var(--font-mono);
+
   font-size: 12.5px;
 
   padding: 6px 14px;
+
   border-radius: 999px;
 
   background: var(--card);
+
   border: 1px solid var(--border);
+
   color: var(--text-secondary);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
+
+.hero-tech li:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(34, 211, 238, 0.35);
+
+  color: var(--accent);
+}
+
+/* ========================================
+   STATS
+======================================== */
 
 .hero-stats {
   display: grid;
+
   grid-template-columns: repeat(4, auto);
+
   gap: 32px;
 
   padding-top: 28px;
+
   border-top: 1px solid var(--border);
 }
 
 .stat-item {
   display: flex;
   flex-direction: column;
+
   gap: 4px;
 }
 
 .stat-value {
   font-family: var(--font-display);
+
   font-size: 26px;
+
   font-weight: 700;
+
   color: var(--text-primary);
 }
 
 .stat-label {
   font-size: 12.5px;
+
   color: var(--text-tertiary);
 }
 
 /* ========================================
-   PORTRAIT
+   PORTRAIT AREA
 ======================================== */
 
 .hero-portrait-wrap {
   display: flex;
+
   justify-content: center;
   align-items: center;
+
   perspective: 1200px;
+
+  position: relative;
 }
+
+/* ========================================
+   PORTRAIT FRAME
+   DESKTOP SIZE REDUCED
+======================================== */
 
 .portrait-frame {
   --tilt-x: 0deg;
@@ -216,13 +315,20 @@
 
   position: relative;
 
-  width: min(360px, 78vw);
+  width: min(310px, 70vw);
+
   aspect-ratio: 3 / 4;
 
   transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+
   transition: transform 0.15s ease-out;
+
   transform-style: preserve-3d;
 }
+
+/* ========================================
+   PORTRAIT GLASS
+======================================== */
 
 .portrait-glass {
   position: relative;
@@ -231,12 +337,15 @@
   height: 100%;
 
   border-radius: var(--radius-lg);
+
   padding: 10px;
 
   background: var(--card);
+
   border: 1px solid var(--border-strong);
 
   backdrop-filter: var(--blur-glass);
+
   -webkit-backdrop-filter: var(--blur-glass);
 
   box-shadow:
@@ -248,10 +357,15 @@
   transform: translateZ(20px);
 }
 
+/* ========================================
+   PORTRAIT INNER GLOW
+======================================== */
+
 .portrait-glass::after {
   content: "";
 
   position: absolute;
+
   inset: 0;
 
   border-radius: inherit;
@@ -263,6 +377,10 @@
   pointer-events: none;
 }
 
+/* ========================================
+   PORTRAIT IMAGE
+======================================== */
+
 .portrait-img {
   width: 100%;
   height: 100%;
@@ -270,12 +388,19 @@
   object-fit: cover;
 
   border-radius: calc(var(--radius-lg) - 6px);
+
+  display: block;
 }
+
+/* ========================================
+   PORTRAIT RINGS
+======================================== */
 
 .portrait-ring {
   position: absolute;
 
   border-radius: 50%;
+
   border: 1px solid rgba(124, 58, 237, 0.35);
 
   pointer-events: none;
@@ -283,6 +408,7 @@
 
 .portrait-ring-a {
   inset: -22px;
+
   border-color: rgba(124, 58, 237, 0.3);
 
   animation: spin-slow 22s linear infinite;
@@ -290,6 +416,7 @@
 
 .portrait-ring-b {
   inset: -44px;
+
   border-color: rgba(34, 211, 238, 0.2);
 
   animation: spin-slow 32s linear infinite reverse;
@@ -301,6 +428,10 @@
   }
 }
 
+/* ========================================
+   PORTRAIT PARTICLES
+======================================== */
+
 .portrait-particle {
   position: absolute;
 
@@ -310,6 +441,7 @@
   border-radius: 50%;
 
   background: var(--accent);
+
   box-shadow: 0 0 10px var(--accent);
 
   animation: float-particle 5s ease-in-out infinite;
@@ -318,6 +450,7 @@
 .portrait-particle.p1 {
   top: 6%;
   left: -6%;
+
   animation-delay: 0s;
 }
 
@@ -326,6 +459,7 @@
   right: -8%;
 
   background: var(--primary);
+
   box-shadow: 0 0 10px var(--primary);
 
   animation-delay: 1.2s;
@@ -334,6 +468,7 @@
 .portrait-particle.p3 {
   bottom: -4%;
   left: 30%;
+
   animation-delay: 2.1s;
 }
 
@@ -342,6 +477,7 @@
   right: -4%;
 
   background: var(--secondary);
+
   box-shadow: 0 0 10px var(--secondary);
 
   animation-delay: 3s;
@@ -351,11 +487,13 @@
   0%,
   100% {
     transform: translateY(0);
+
     opacity: 0.7;
   }
 
   50% {
     transform: translateY(-14px);
+
     opacity: 1;
   }
 }
@@ -366,9 +504,11 @@
 
 .hero-scroll-cue {
   position: relative;
+
   z-index: 2;
 
   display: flex;
+
   justify-content: center;
 
   padding-bottom: 28px;
@@ -379,6 +519,7 @@
   height: 36px;
 
   border: 1.5px solid var(--border-strong);
+
   border-radius: 12px;
 
   position: relative;
@@ -396,6 +537,7 @@
   height: 8px;
 
   background: var(--accent);
+
   border-radius: 2px;
 
   transform: translateX(-50%);
@@ -406,16 +548,28 @@
 @keyframes scroll-cue {
   0% {
     opacity: 1;
+
     transform: translate(-50%, 0);
   }
 
   70% {
     opacity: 0;
+
     transform: translate(-50%, 10px);
   }
 
   100% {
     opacity: 0;
+  }
+}
+
+/* ========================================
+   LARGE DESKTOP
+======================================== */
+
+@media (min-width: 1200px) {
+  .portrait-frame {
+    width: 310px;
   }
 }
 
@@ -434,11 +588,13 @@
     gap: 40px;
 
     padding-top: 56px;
+
     padding-bottom: 64px;
   }
 
   .hero-copy {
     text-align: center;
+
     order: 1;
   }
 
@@ -457,11 +613,12 @@
 
   .hero-stats {
     grid-template-columns: repeat(4, auto);
+
     justify-content: center;
   }
 
   .portrait-frame {
-    width: min(330px, 55vw);
+    width: min(300px, 55vw);
   }
 }
 
@@ -472,7 +629,6 @@
 @media (max-width: 600px) {
   .hero {
     min-height: auto;
-
     padding-top: calc(var(--nav-h) + 12px);
   }
 
@@ -480,28 +636,24 @@
     display: flex;
     flex-direction: column;
 
-    gap: 32px;
+    gap: 30px;
 
     padding-top: 24px;
     padding-bottom: 48px;
   }
 
-  /* Text first */
+  /* =========================
+     TEXT
+  ========================== */
+
   .hero-copy {
     order: 1;
-    width: 100%;
-  }
-
-  /* Portrait second */
-  .hero-portrait-wrap {
-    order: 2;
     width: 100%;
   }
 
   .badge-pill {
     max-width: 100%;
     margin-bottom: 18px;
-
     padding: 7px 12px;
 
     font-size: 10.5px;
@@ -513,34 +665,31 @@
   .hero-title {
     font-size: clamp(34px, 10vw, 44px);
     line-height: 1.08;
-
     margin-bottom: 12px;
   }
 
   .hero-role {
     font-size: 17px;
     line-height: 1.35;
-
     margin-bottom: 14px;
   }
 
   .hero-description {
     max-width: 100%;
-
     font-size: 15px;
     line-height: 1.7;
-
     margin-bottom: 24px;
   }
 
+  /* =========================
+     BUTTONS
+  ========================== */
+
   .hero-actions {
     width: 100%;
-
     flex-direction: column;
-
     gap: 10px;
-
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
 
   .hero-actions .btn {
@@ -548,12 +697,14 @@
     justify-content: center;
   }
 
+  /* =========================
+     TECH STACK
+  ========================== */
+
   .hero-tech {
     justify-content: center;
-
     gap: 7px;
-
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
 
   .hero-tech li {
@@ -561,7 +712,46 @@
     padding: 5px 10px;
   }
 
+  /* =========================
+     PORTRAIT
+  ========================== */
+
+  .hero-portrait-wrap {
+    order: 2;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .portrait-frame {
+    width: 260px;
+    max-width: 260px;
+    aspect-ratio: 3 / 4;
+  }
+
+  .portrait-glass {
+    padding: 8px;
+  }
+
+  .portrait-ring-a {
+    inset: -14px;
+  }
+
+  .portrait-ring-b {
+    inset: -26px;
+  }
+
+  .portrait-particle {
+    width: 5px;
+    height: 5px;
+  }
+
+  /* =========================
+     STATS
+  ========================== */
+
   .hero-stats {
+    order: 3;
+
     width: 100%;
 
     grid-template-columns: repeat(2, 1fr);
@@ -584,26 +774,9 @@
     font-size: 11px;
   }
 
-  /* Mobile portrait */
-  .portrait-frame {
-    width: min(300px, 72vw);
-    max-width: 300px;
-
-    aspect-ratio: 3 / 4;
-  }
-
-  .portrait-ring-a {
-    inset: -16px;
-  }
-
-  .portrait-ring-b {
-    inset: -30px;
-  }
-
-  .portrait-particle {
-    width: 5px;
-    height: 5px;
-  }
+  /* =========================
+     GLOWS
+  ========================== */
 
   .hero-glow-a {
     width: 300px;
@@ -631,6 +804,7 @@
 @media (max-width: 400px) {
   .hero-inner {
     gap: 28px;
+
     padding-top: 18px;
   }
 
@@ -647,12 +821,14 @@
   }
 
   .portrait-frame {
-    width: min(280px, 70vw);
-    max-width: 280px;
+    width: min(270px, 68vw);
+
+    max-width: 270px;
   }
 
   .hero-tech li {
     font-size: 10px;
+
     padding: 5px 9px;
   }
 
